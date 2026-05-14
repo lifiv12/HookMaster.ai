@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViralHook AI - Earner Version</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; padding: 20px; }
+        .ad-space { background: #e1e1e1; margin: 10px auto; padding: 10px; max-width: 728px; text-align: center; color: #666; font-size: 12px; border: 1px dashed #bbb; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-width: 500px; margin: 20px auto; }
+        input { width: 90%; padding: 15px; margin: 10px 0; border: 2px solid #eee; border-radius: 8px; outline: none; }
+        button.main-btn { background: #007bff; color: white; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 18px; font-weight: bold; }
+        #result { display: none; margin-top: 20px; padding: 20px; background: #f8f9fa; border-left: 5px solid #007bff; text-align: left; }
+        .affiliate-box { margin-top: 20px; padding: 15px; border: 1px solid #ffcc00; background: #fff9e6; border-radius: 8px; font-size: 14px; }
+        .affiliate-link { color: #d35400; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- TOP AD UNIT (Google AdSense Yahan Jayega) -->
+    <div class="ad-space">ADVERTISEMENT: Google AdSense Banner (728x90)</div>
+
+    <div class="container">
+        <h2 style="color: #333;">🚀 ViralHook AI</h2>
+        <p>Topic likho, Viral Hook pao!</p>
+        
+        <input type="text" id="topic" placeholder="Topic: e.g. Online Earning Kaise Karein">
+        <button class="main-btn" onclick="generateHook()">Hook Generate Karo ✨</button>
+
+        <!-- RESULT AREA -->
+        <div id="result">
+            <p id="hookText" style="font-size: 18px; font-weight: 500;"></p>
+            <button onclick="copyText()" style="background: #28a745; color:white; border:none; padding:5px 10px; cursor:pointer; border-radius:4px;">Copy</button>
+            
+            <!-- AFFILIATE AD (Paisa kamaane ke liye) -->
+            <div class="affiliate-box">
+                🔥 <b>Pro Tip:</b> Viral hone ke liye accha Mic zaroori hai! <br>
+                <a href="APNA_AMAZON_LINK_YAHAN_DALO" class="affiliate-link" target="_blank">Best Budget Mic for Creators (Amazon) ➔</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM AD UNIT -->
+    <div class="ad-space">ADVERTISEMENT: Google AdSense Footer Banner</div>
+
+    <script>
+        function generateHook() {
+            const topic = document.getElementById('topic').value;
+            if(!topic) { alert("Pehle topic toh likho!"); return; }
+            
+            const hooks = [
+                `Band karo mehnat! ${topic} ka ye naya tarika dekho.`,
+                `Kya aapne bhi ${topic} mein ye mistake ki hai?`,
+                `Maine sirf 2 din mein ${topic} ko seekha, aise...`
+            ];
+            const randomHook = hooks[Math.floor(Math.random() * hooks.length)];
+            document.getElementById('hookText').innerText = randomHook;
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function copyText() {
+            const text = document.getElementById('hookText').innerText;
+            navigator.clipboard.writeText(text);
+            alert("Copy ho gaya! Ab Reel banao.");
+        }
+    </script>
+
+</body>
+</html>
